@@ -1,0 +1,14 @@
+header {
+  border: 1px solid black;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+}
+
+.navLinks {
+  width: 60%;
+  display: flex;
+  justify-content: space-between;
+}

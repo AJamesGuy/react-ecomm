@@ -1,0 +1,25 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom"
+import Home from "./pages/Home"
+import ProductSearch from "./pages/ProductSearch"
+import ProductDetail from "./pages/ProductDetail"
+import Cart from "./pages/Cart"
+import Favorites from "./pages/Favorites"
+import Checkout from "./pages/Checkout"
+import Navbar from "./components/Navbar/Navbar"
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/products/search" element={<ProductSearch />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/favorites" element={<Favorites />} />
+        <Route path="/checkout" element={<Checkout />} />
+      </Routes>
+    </BrowserRouter>
+  )
+}
+
+export default App
