@@ -17,6 +17,7 @@ function App() {
         <Route path="/cart" element={<Cart />} />
         <Route path="/favorites" element={<Favorites />} />
         <Route path="/checkout" element={<Checkout />} />
+        <Route path="/products/:id" element={<ProductDetail/>}/>
       </Routes>
     </BrowserRouter>
   )
