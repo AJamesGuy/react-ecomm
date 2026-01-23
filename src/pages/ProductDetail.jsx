@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom"
 import { useEffect, useState } from "react";
+import ProductDetailCard from "../components/ProductDetailCard/ProductDetailCard";
 
 const ProductDetail = () => {
   const [product, setProduct] = useState({});
@@ -27,9 +28,9 @@ const ProductDetail = () => {
 
   },[]);
 
+  // {/* InClass Practice: Create a card component to display the product information in detail */}
   return (
-    <div>ProductDetail {product.title}
-      {/* InClass Practice: Create a card component to display the product information in detail */}
+    <div>
       <ProductDetailCard product={product}/> 
     </div>
   )
