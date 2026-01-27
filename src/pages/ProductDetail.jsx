@@ -32,6 +32,9 @@ const ProductDetail = () => {
   return (
     <div>
       <ProductDetailCard product={product}/> 
+      {/* InClass practice */}
+      {/* The review component to show the reviews */}
+      {/* <ReviewsList reviews={product.reviews}/> */}
     </div>
   )
 }

@@ -99,11 +99,16 @@ export const CartProvider = ({ children }) => {
     toast.info("Quantity updated");
   }
 
+  const clearCart = () => {
+    setCartItems([]); //setting Cart Items to an empty array
+  }
+
   const value = {
     cartItems,
     addToCart,
     removeItem,
     updateQuantity,
+    clearCart,
     total
   }
 
