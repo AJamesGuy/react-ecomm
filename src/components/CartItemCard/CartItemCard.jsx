@@ -1,5 +1,14 @@
 import './CartItemCard.css'
+import { useCart } from '../../contexts/CartContext'
+
 const CartItemCard = ({product}) => {
+
+  const {removeItem, updateQuantity} = useCart();
+
+  const handleChange = (event) => {
+    updateQuantity(product.id, parseInt(event.target.value));
+  }
+
   return (
     <div className='cartItemCard'>
       <div className="left">
@@ -11,8 +20,9 @@ const CartItemCard = ({product}) => {
         </div>
       </div>
       <div className="right">
-        <p>qty: {product.quantity}</p>
+        <input type='number' value={product.quantity} onChange={handleChange}/>
       </div>
+      <button onClick={()=>removeItem(product.id)}>Remove</button>
     </div>
   )
 }

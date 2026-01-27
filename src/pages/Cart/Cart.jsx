@@ -1,8 +1,10 @@
 import { useCart } from "../../contexts/CartContext"
 import CartItemCard from "../../components/CartItemCard/CartItemCard"
 import "./Cart.css"
+import { useNavigate } from "react-router-dom"
 
 const Cart = () => {
+  const navigate = useNavigate();
 
   const { cartItems, total } = useCart()
 
@@ -16,6 +18,7 @@ const Cart = () => {
         <p>Cart is Empty</p>
       }
       <p>Total: {total}</p>
+      <button onClick={() => navigate("/checkout")}>Checkout</button>
     </div>
   )
 }
