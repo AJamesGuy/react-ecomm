@@ -1,13 +1,16 @@
 import { useCart } from "../contexts/CartContext"
 
-const AddToCart = ({product}) => {
+const AddToCart = ({ product }) => {
 
-  const {addToCart} = useCart()
+  const { addToCart } = useCart()
 
   //Logic to add a product to cart
 
   return (
-    <button onClick={() => addToCart(product)}>AddToCart</button>
+    <button onClick={(event) => {
+      event.stopPropagation();
+      addToCart(product);
+    }}>AddToCart</button>
   )
 }
 

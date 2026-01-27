@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from "react";
-
+import { toast } from "react-toastify";
 //Step 1
 //Create the cart context
 const CartContext = createContext();
@@ -54,8 +54,13 @@ export const CartProvider = ({children}) => {
       }
       setCartItems(prevItems => [...prevItems, newItem]);
     }
+    toast(`Added ${product.title} to the cart!`)
   }
 
+  // In-class practice
+  // Write a function to change the state variable cartItems. 
+  // The function will take an item's id and remove the item from the cart.
+  // This is react so make sure you are properly changing the state with setCartItems().
 
   const value = {
     cartItems,

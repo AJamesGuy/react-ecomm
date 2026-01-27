@@ -6,6 +6,7 @@ import Cart from "./pages/Cart/Cart"
 import Favorites from "./pages/Favorites"
 import Checkout from "./pages/Checkout"
 import Navbar from "./components/Navbar/Navbar"
+import { ToastContainer } from 'react-toastify';
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/products/:id" element={<ProductDetail/>}/>
       </Routes>
+      <ToastContainer />
     </BrowserRouter>
   )
 }

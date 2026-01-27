@@ -1,6 +1,7 @@
 import "./ProductCard.css"
 import AddToCart from "../AddToCart"
 import { useNavigate } from "react-router-dom"
+import RatingStars from "../RatingStars"
 
 const ProductCard = ({product}) => {
 
@@ -11,7 +12,8 @@ const ProductCard = ({product}) => {
       <img src={product?.thumbnail} />
       <h3 key={product?.id}>{product?.title}</h3>
       <h4>{product?.brand}</h4>
-      <p>Price: ${product?.price} - Rating: {product?.rating}/5</p>
+      <RatingStars rating={product.rating} />
+      <p>Price: ${product?.price}</p>
       <AddToCart product={product}/>
     </div>
   )
