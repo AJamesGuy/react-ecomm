@@ -1,8 +1,9 @@
 import { useParams } from "react-router-dom"
 import { useEffect, useState } from "react";
 import ProductDetailCard from "../components/ProductDetailCard/ProductDetailCard";
+import ReviewList from "../components/ReviewList";
 
-const ProductDetail = () => {
+const ProductDetail = ({favorites, toggleFavorite}) => {
   const [product, setProduct] = useState({});
   const { id } = useParams();
   // const params = useParams();
@@ -31,10 +32,11 @@ const ProductDetail = () => {
   // {/* InClass Practice: Create a card component to display the product information in detail */}
   return (
     <div>
-      <ProductDetailCard product={product}/> 
+      <ProductDetailCard product={product} toggleFavorite={toggleFavorite} isFavorited={favorites.includes(product.id)}/> 
       {/* InClass practice */}
       {/* The review component to show the reviews */}
-      {/* <ReviewsList reviews={product.reviews}/> */}
+      <ReviewList reviews={product?.reviews}/>
+
     </div>
   )
 }

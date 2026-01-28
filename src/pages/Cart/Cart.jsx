@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom"
 const Cart = () => {
   const navigate = useNavigate();
 
-  const { cartItems, total } = useCart()
+  const { cartItems, total } = useCart();
 
   return (
     <div className="cartContainer">

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import ProductList from "../components/ProductList/ProductList"
-const ProductSearch = () => {
+const ProductSearch = ({toggleFavorite, favorites}) => {
 
   const [search, setSearch] = useState("");
   const [searchSubmitted, setSearchSubmitted] = useState("");
@@ -35,7 +35,7 @@ const ProductSearch = () => {
         <input type="text" value={search} onChange={e => setSearch(e.target.value)} />
         <button type="submit">Search</button>
       </form>
-      <ProductList products={products}/>
+      <ProductList products={products} toggleFavorite={toggleFavorite} favorites={favorites}/>
     </div>
   )
 }

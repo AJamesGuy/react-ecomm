@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import ProductList from "../components/ProductList/ProductList";
 
-const Home = () => {
+const Home = ({favorites, toggleFavorite}) => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -34,7 +34,7 @@ const Home = () => {
   return (
     <>
       {loading && <h3>Loading...</h3>}
-      <ProductList products={products} />
+      <ProductList products={products} favorites={favorites} toggleFavorite={toggleFavorite} />
     </>
   )
 }

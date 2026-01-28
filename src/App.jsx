@@ -7,18 +7,29 @@ import Favorites from "./pages/Favorites"
 import Checkout from "./pages/Checkout"
 import Navbar from "./components/Navbar/Navbar"
 import { ToastContainer } from 'react-toastify';
+import { useState } from "react"
 
 function App() {
+
+  const [favorites, setFavorites] = useState([]);
+
+  const toggleFavorite = productId => {
+    setFavorites(prevFavorites => prevFavorites.includes(productId)
+      ? prevFavorites.filter(id => id !== productId)
+      : [...prevFavorites, productId]
+    )
+  }
+
   return (
     <BrowserRouter>
       <Navbar />
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/products/search" element={<ProductSearch />} />
+        <Route path="/" element={<Home toggleFavorite={toggleFavorite} favorites={favorites}/> } />
+        <Route path="/products/search" element={<ProductSearch toggleFavorite={toggleFavorite} favorites={favorites}/>} />
         <Route path="/cart" element={<Cart />} />
-        <Route path="/favorites" element={<Favorites />} />
+        <Route path="/favorites" element={<Favorites toggleFavorite={toggleFavorite} favorites={favorites} />} />
         <Route path="/checkout" element={<Checkout />} />
-        <Route path="/products/:id" element={<ProductDetail />} />
+        <Route path="/products/:id" element={<ProductDetail toggleFavorite={toggleFavorite} favorites={favorites} />} />
       </Routes>
       <ToastContainer
         position="bottom-right"
