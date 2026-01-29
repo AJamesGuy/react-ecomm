@@ -7,7 +7,7 @@ const AddToCart = ({ product }) => {
   //Logic to add a product to cart
 
   return (
-    <button onClick={(event) => {
+    <button className="add-to-cart-btn" onClick={(event) => {
       event.stopPropagation();
       addToCart(product);
     }}>AddToCart</button>
